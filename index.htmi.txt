@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>동글동글 캐릭터</title>
+    <style>
+        :root {
+            --char-white: #ffffff;
+            --char-shadow: #f0f0f0;
+            --leaf-green: #76c766;
+            --leaf-dark: #5ba34c;
+            --eye-black: #222;
+            --blush-pink: #ffc0cb;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #fef9e7; /* 부드러운 배경색 */
+        }
+
+        .canvas {
+            position: relative;
+            width: 300px;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 머리 위 나뭇잎 */
+        .leaf-group {
+            position: absolute;
+            top: 40px;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stem {
+            width: 4px;
+            height: 15px;
+            background-color: var(--leaf-dark);
+            border-radius: 2px;
+        }
+
+        .leaf {
+            width: 40px;
+            height: 25px;
+            background-color: var(--leaf-green);
+            border-radius: 50% 50% 50% 50% / 80% 80% 20% 20%;
+            transform: rotate(-10deg);
+            position: relative;
+            top: -5px;
+        }
+
+        /* 메인 몸통 (이미지처럼 아주 동그란 형태) */
+        .body-main {
+            position: relative;
+            width: 220px;
+            height: 210px;
+            background-color: var(--char-white);
+            border-radius: 50%;
+            box-shadow: inset -10px -10px 20px var(--char-shadow), 
+                        0 10px 25px rgba(0,0,0,0.05);
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 눈 (크고 맑은 느낌) */
+        .eyes {
+            position: absolute;
+            top: 90px;
+            width: 140px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .eye {
+            width: 35px;
+            height: 35px;
+            background-color: var(--eye-black);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .eye::after {
+            content: '';
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        /* 볼터치 */
+        .blush {
+            position: absolute;
+            top: 130px;
+            width: 40px;
+            height: 20px;
+            background-color: var(--blush-pink);
+            border-radius: 50%;
+            filter: blur(8px);
+            opacity: 0.7;
+        }
+        .blush.left { left: 20px; }
+        .blush.right { right: 20px; }
+
+        /* 입 (작고 귀여운 느낌) */
+        .mouth {
+            position: absolute;
+            top: 145px;
+            width: 15px;
+            height: 8px;
+            border-bottom: 2px solid #888;
+            border-radius: 0 0 10px 10px;
+        }
+
+        /* 아주 작은 팔 */
+        .arms {
+            position: absolute;
+            top: 150px;
+            width: 260px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 1;
+        }
+
+        .arm {
+            width: 30px;
+            height: 40px;
+            background-color: var(--char-white);
+            border-radius: 20px;
+        }
+        .arm.left { transform: rotate(45deg); }
+        .arm.right { transform: rotate(-45deg); }
+
+        /* 아주 작은 다리 */
+        .legs {
+            position: absolute;
+            bottom: -15px;
+            width: 100px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .leg {
+            width: 35px;
+            height: 40px;
+            background-color: var(--char-white);
+            border-radius: 20px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+        }
+
+        /* 바닥 그림자 */
+        .floor-shadow {
+            position: absolute;
+            bottom: 50px;
+            width: 200px;
+            height: 20px;
+            background-color: rgba(0,0,0,0.04);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        /* 애니메이션 */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .character-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: bounce 3s ease-in-out infinite;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="canvas">
+        <div class="character-wrap">
+            <!-- 나뭇잎 -->
+            <div class="leaf-group">
+                <div class="stem"></div>
+                <div class="leaf"></div>
+            </div>
+
+            <!-- 몸통 -->
+            <div class="body-main">
+                <div class="eyes">
+                    <div class="eye"></div>
+                    <div class="eye"></div>
+                </div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+                <div class="mouth"></div>
+                
+                <!-- 다리는 몸통에 붙어있음 -->
+                <div class="legs">
+                    <div class="leg"></div>
+                    <div class="leg"></div>
+                </div>
+            </div>
+
+            <!-- 팔 -->
+            <div class="arms">
+                <div class="arm left"></div>
+                <div class="arm right"></div>
+            </div>
+        </div>
+
+        <!-- 그림자 -->
+        <div class="floor-shadow"></div>
+    </div>
+
+</body>
+</html>
